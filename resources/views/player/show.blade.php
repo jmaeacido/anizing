@@ -8,7 +8,7 @@
         @elseif ($embedUrl)
             <iframe id="external-player" class="external-player" src="{{ $embedUrl }}" title="{{ $episode->season->anime->title }} episode {{ $episode->number }} on Bilibili" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen referrerpolicy="same-origin" data-progress-url="{{ route('watch.progress', $episode) }}" data-start="{{ $progress?->position_seconds ?? 0 }}" data-duration="{{ $episode->duration_seconds ?: 1440 }}"></iframe>
         @else
-            <div class="missing-media"><img class="missing-brand-icon" src="{{ asset('favicon-128x128.png') }}" alt="" width="128" height="128"><span class="eyebrow">Media not connected</span><h2>This demo episode has no video file yet.</h2><p>Place an authorized browser-compatible file in <code>storage/app/private/media</code> and set the episode’s <code>video_path</code> to <code>media/filename.mp4</code>.</p></div>
+            <div class="missing-media"><img class="missing-brand-icon" src="{{ asset('favicon-128x128.png') }}" alt="" width="128" height="128"><span class="eyebrow">Media not connected</span><h2>This episode needs a video source.</h2><p>An administrator can connect an official Bilibili video from the anime page or add an authorized local media file.</p></div>
         @endif
     </div>
     <div class="watch-meta">
