@@ -17,11 +17,13 @@ php artisan serve
 
 The demo seed creates `owner@anizing.local` with password `change-me-now-123`. Change or remove this account immediately outside local development.
 
-Create a one-use registration link:
+Create and email a one-use registration link:
 
 ```powershell
 php artisan anizing:invite viewer@example.com --hours=72
 ```
+
+Production mail uses the same Resend delivery service as `kaila-app.com`. Set `RESEND_API_KEY` and use a sender address on the verified `kaila-app.com` domain.
 
 ## Adding playable media
 
