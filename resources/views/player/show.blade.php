@@ -10,7 +10,7 @@
         @endif
     </div>
     <div class="watch-meta">
-        <div><a class="back-link" href="{{ route('anime.show', $episode->season->anime) }}">← {{ $episode->season->anime->title }}</a><span class="eyebrow">Season {{ $episode->season->number }} · Episode {{ $episode->number }}</span><h1>{{ $episode->title }}</h1><p>{{ $episode->synopsis }}</p></div>
+        <div><a class="back-link" href="{{ route('anime.show', $episode->season->anime) }}">Back to {{ $episode->season->anime->title }}</a><span class="eyebrow">Season {{ $episode->season->number }} · Episode {{ $episode->number }}</span><h1>{{ $episode->title }}</h1><p>{{ $episode->synopsis }}</p></div>
         <div class="episode-nav">@if ($previous)<a class="button button-secondary" href="{{ route('watch', $previous) }}">Previous episode</a>@endif @if ($next)<a class="button button-primary" href="{{ route('watch', $next) }}">Next episode</a>@endif</div>
     </div>
 </div>

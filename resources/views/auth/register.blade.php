@@ -3,13 +3,13 @@
 @section('content')
 <section class="auth-shell">
     <div class="auth-art register-art">
-        <span class="eyebrow">You’re invited</span>
+        <span class="eyebrow">You’re invited · 招待状</span>
         <h1>Make this library<br><em>feel like yours.</em></h1>
         <p>Save favorites, continue across devices, and keep a private viewing history.</p>
         <div class="orbit-art" aria-hidden="true"><span></span><i></i><b></b></div>
     </div>
     <div class="auth-panel">
-        <span class="eyebrow">Create your account</span>
+        <span class="eyebrow">Create your account · 新規登録</span>
         <h2>Join Anizing</h2>
         <p>This invitation expires {{ $invite->expires_at->diffForHumans() }}.</p>
         <form method="POST" action="{{ route('register', $token) }}" class="form-stack">

@@ -14,12 +14,12 @@
     <header class="site-header">
         <a class="brand" href="{{ auth()->check() ? route('home') : route('login') }}" aria-label="Anizing home">
             <span class="brand-mark"><i></i><i></i></span>
-            <span>anizing</span>
+            <span class="brand-lockup"><b>ANIZING</b><small>アニジング</small></span>
         </a>
         @auth
             <nav class="primary-nav" aria-label="Primary navigation">
-                <a class="{{ request()->routeIs('home', 'anime.*', 'watch') ? 'active' : '' }}" href="{{ route('home') }}">Discover</a>
-                <a class="{{ request()->routeIs('library') ? 'active' : '' }}" href="{{ route('library') }}">My library</a>
+                <a class="{{ request()->routeIs('home', 'anime.*', 'watch') ? 'active' : '' }}" href="{{ route('home') }}"><span>Discover</span><small>発見</small></a>
+                <a class="{{ request()->routeIs('library') ? 'active' : '' }}" href="{{ route('library') }}"><span>My library</span><small>ライブラリ</small></a>
             </nav>
             <div class="account-menu">
                 <span class="avatar">{{ strtoupper(substr(auth()->user()->name, 0, 1)) }}</span>
@@ -34,7 +34,7 @@
     @endif
 
     <main>@yield('content')</main>
-    <footer class="site-footer"><span>ANIZING</span><p>Your private anime library.</p></footer>
+    <footer class="site-footer"><span>ANIZING <small>アニジング</small></span><p>Your private anime library.</p></footer>
     @stack('scripts')
 </body>
 </html>

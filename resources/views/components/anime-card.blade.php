@@ -7,6 +7,7 @@
             <img src="{{ asset('storage/'.$anime->poster_path) }}" alt="{{ $anime->title }} poster">
         @else
             <span class="poster-kana">{{ strtoupper(substr($anime->title, 0, 1)) }}</span>
+            <span class="poster-subtitle">{{ $anime->alternate_title ?: 'アニメシリーズ' }}</span>
             <span class="poster-title">{{ $anime->title }}</span>
         @endif
         <span class="play-chip" aria-hidden="true">▶</span>

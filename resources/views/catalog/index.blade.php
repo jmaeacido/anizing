@@ -9,11 +9,13 @@
         <section class="hero hero-{{ $heroColor }}">
             <div class="hero-copy">
                 <span class="eyebrow">Featured series</span>
+                <span class="hero-kicker">今週の注目作品</span>
                 <h1>{{ $featured->title }}</h1>
                 <div class="hero-meta"><span>{{ $featured->release_year }}</span><span>{{ ucfirst($featured->status) }}</span><span>{{ implode(' · ', $featured->genres ?? []) }}</span></div>
                 <p>{{ $featured->synopsis }}</p>
                 <div class="button-row"><a class="button button-primary" href="{{ route('anime.show', $featured) }}">Explore episodes</a></div>
             </div>
+            <div class="hero-japanese" aria-hidden="true">物語の世界</div>
             <div class="hero-glyph" aria-hidden="true">{{ strtoupper(substr($featured->title, 0, 1)) }}</div>
         </section>
     @endif
