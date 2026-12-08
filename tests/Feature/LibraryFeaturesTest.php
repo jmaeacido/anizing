@@ -7,6 +7,7 @@ use App\Models\Episode;
 use App\Models\Season;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\Http;
 use Tests\TestCase;
 
 class LibraryFeaturesTest extends TestCase
@@ -51,8 +52,12 @@ class LibraryFeaturesTest extends TestCase
     {
         $user = User::factory()->create();
         $episode = $this->episode();
+        Http::preventStrayRequests();
+        Http::fake([
+            'kitsu.io/api/edge/*' => Http::response(['data' => [], 'meta' => ['count' => 0]]),
+        ]);
 
-        $this->actingAs($user)->get('/')->assertOk()->assertSee('Test Series');
+        $this->actingAs($user)->get('/')->assertOk()->assertSee('Latest releases');
         $this->actingAs($user)->get('/anime/test-series')->assertOk()->assertSee('Pilot');
         $this->actingAs($user)->get('/library')->assertOk()->assertSee('My library');
         $this->actingAs($user)->get("/watch/{$episode->id}")->assertOk()->assertSee('Media not connected');
