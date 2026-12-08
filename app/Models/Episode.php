@@ -6,7 +6,7 @@ use Illuminate\Database\Eloquent\Model;
 
 class Episode extends Model
 {
-    protected $fillable = ['season_id', 'number', 'title', 'synopsis', 'duration_seconds', 'video_path', 'published_at'];
+    protected $fillable = ['season_id', 'number', 'title', 'synopsis', 'duration_seconds', 'video_path', 'video_provider', 'video_external_id', 'published_at'];
 
     protected function casts(): array
     {

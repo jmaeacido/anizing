@@ -30,6 +30,26 @@
 
 <div class="page-shell narrow-shell">
     @if ($catalogNotice)<div class="catalog-notice" role="status">{{ $catalogNotice }}</div>@endif
+    @if (auth()->user()->is_admin)
+        <section class="source-admin-panel">
+            <div>
+                <span class="eyebrow">Admin source manager</span>
+                <h2>Connect a Bilibili episode</h2>
+                <p>Paste a Bilibili video URL, <code>BV</code> ID, bangumi episode URL, or numeric episode ID. AniZing will play it on the watch page.</p>
+            </div>
+            <form class="source-form" method="POST" action="{{ route('admin.episode-sources.store', $anime) }}">
+                @csrf
+                <label>Season <input type="number" name="season_number" min="1" max="255" value="{{ old('season_number', 1) }}" required></label>
+                <label>Episode <input type="number" name="episode_number" min="1" max="65535" value="{{ old('episode_number', 1) }}" required></label>
+                <label class="source-title">Episode title <input type="text" name="title" maxlength="255" value="{{ old('title') }}" placeholder="Episode 1"></label>
+                <label class="source-url">Bilibili source <input type="text" name="source" maxlength="500" value="{{ old('source') }}" placeholder="https://www.bilibili.com/video/BV..." required></label>
+                <button class="button button-primary" type="submit">Connect episode</button>
+            </form>
+            @if ($errors->any())
+                <div class="source-errors" role="alert">{{ $errors->first() }}</div>
+            @endif
+        </section>
+    @endif
     @forelse ($anime->seasons as $season)
         <section class="content-section episode-section">
             <div class="panel-heading"><div><span class="eyebrow">Season {{ $season->number }}</span><h2>{{ $season->title ?: 'Episodes' }}</h2></div><span>{{ $season->episodes->count() }} episodes</span></div>

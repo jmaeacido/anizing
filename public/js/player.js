@@ -1,8 +1,24 @@
 (() => {
     const player = document.getElementById('anime-player');
-    if (!player) return;
-    const url = player.dataset.progressUrl;
+    const externalPlayer = document.getElementById('external-player');
+    if (!player && !externalPlayer) return;
+    const progressTarget = player || externalPlayer;
+    const url = progressTarget.dataset.progressUrl;
     const token = document.querySelector('meta[name="csrf-token"]').content;
+
+    if (externalPlayer) {
+        const start = Number(externalPlayer.dataset.start || 0);
+        if (start <= 0) {
+            fetch(url, {
+                method: 'PUT',
+                credentials: 'same-origin',
+                headers: {'Content-Type': 'application/json', 'Accept': 'application/json', 'X-CSRF-TOKEN': token},
+                body: JSON.stringify({position_seconds: 1, duration_seconds: Number(externalPlayer.dataset.duration || 1440)})
+            });
+        }
+        return;
+    }
+
     let lastSavedAt = 0;
     let saving = false;
 

@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Admin\EpisodeSourceController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\CatalogController;
 use App\Http\Controllers\LibraryController;
@@ -19,6 +20,7 @@ Route::middleware('auth')->group(function () {
     Route::get('/', [CatalogController::class, 'index'])->name('home');
     Route::get('/anime/{anime}', [CatalogController::class, 'show'])->name('anime.show');
     Route::post('/anime/{anime}/bookmark', [LibraryController::class, 'toggle'])->name('bookmark.toggle');
+    Route::post('/anime/{anime}/episode-sources', [EpisodeSourceController::class, 'store'])->name('admin.episode-sources.store');
     Route::get('/library', [LibraryController::class, 'index'])->name('library');
     Route::get('/watch/{episode}', [PlayerController::class, 'show'])->name('watch');
     Route::put('/watch/{episode}/progress', [PlayerController::class, 'progress'])->name('watch.progress');
