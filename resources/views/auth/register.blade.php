@@ -6,7 +6,7 @@
         <span class="eyebrow">You’re invited · 招待状</span>
         <h1>Make this library<br><em>feel like yours.</em></h1>
         <p>Save favorites, continue across devices, and keep a private viewing history.</p>
-        <div class="orbit-art" aria-hidden="true"><span></span><i></i><b></b></div>
+        <img class="auth-brand-icon" src="{{ asset('android-chrome-512x512.png') }}" alt="" width="512" height="512" aria-hidden="true">
     </div>
     <div class="auth-panel">
         <span class="eyebrow">Create your account · 新規登録</span>

@@ -6,7 +6,7 @@
         <span class="eyebrow">Your watchlist, uninterrupted · 視聴リスト</span>
         <h1>Every story,<br><em>right where you left it.</em></h1>
         <p>Anizing is a private, invitation-only home for your personal anime collection.</p>
-        <div class="orbit-art" aria-hidden="true"><span></span><i></i><b></b></div>
+        <img class="auth-brand-icon" src="{{ asset('android-chrome-512x512.png') }}" alt="" width="512" height="512" aria-hidden="true">
     </div>
     <div class="auth-panel">
         <span class="eyebrow">Welcome back · おかえりなさい</span>

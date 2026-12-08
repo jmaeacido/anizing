@@ -16,6 +16,7 @@
                 <div class="button-row"><a class="button button-primary" href="{{ route('anime.show', $featured) }}">Explore episodes</a></div>
             </div>
             <div class="hero-japanese" aria-hidden="true">物語の世界</div>
+            <img class="hero-brand-mark" src="{{ asset('android-chrome-512x512.png') }}" alt="" width="512" height="512" aria-hidden="true">
             <div class="hero-glyph" aria-hidden="true">{{ strtoupper(substr($featured->title, 0, 1)) }}</div>
         </section>
     @endif

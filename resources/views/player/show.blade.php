@@ -6,7 +6,7 @@
         @if ($episode->video_path)
             <video id="anime-player" controls playsinline preload="metadata" data-progress-url="{{ route('watch.progress', $episode) }}" data-start="{{ $progress?->position_seconds ?? 0 }}"><source src="{{ route('stream', $episode) }}"></video>
         @else
-            <div class="missing-media"><div class="missing-icon">▶</div><span class="eyebrow">Media not connected</span><h2>This demo episode has no video file yet.</h2><p>Place an authorized browser-compatible file in <code>storage/app/private/media</code> and set the episode’s <code>video_path</code> to <code>media/filename.mp4</code>.</p></div>
+            <div class="missing-media"><img class="missing-brand-icon" src="{{ asset('favicon-128x128.png') }}" alt="" width="128" height="128"><span class="eyebrow">Media not connected</span><h2>This demo episode has no video file yet.</h2><p>Place an authorized browser-compatible file in <code>storage/app/private/media</code> and set the episode’s <code>video_path</code> to <code>media/filename.mp4</code>.</p></div>
         @endif
     </div>
     <div class="watch-meta">
